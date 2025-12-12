@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheet/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <div class="main h-lvh bg-gray-900 text-white">
+
+        <!-- CREATE TASK FORM -->
+        <form action="/create" method="post" class="py-10 px-5">
+            <input type="text" name="Title" placeholder="Title"
+                   class="block bg-gray-700 border-none my-2 w-full">
+
+            <textarea name="TaskDescription" placeholder="Task Description"
+                      class="block bg-gray-700 border-none resize-none w-full"></textarea>
+
+            <input type="submit" value="Create Task"
+                   class="py-2 px-5 bg-blue-500 my-2 rounded-md">
+        </form>
+
+        <!-- TASK CARDS -->
+        <div class="tasks text-white mx-5 flex gap-3 flex-wrap bg-gray-900">
+
+            <% if (files.length > 0) { %>
+                <% files.forEach(function(val){ %>
+                    <div class="card w-[200px] p-5 bg-gray-700">
+                        <h1 class="text-2xl font-bold"><%= val%></h1>
+                        <p class="text-sm my-2"><%= val.TaskDescription %></p>
+                        <a href="/files/<%= val%>" class="text-blue-500">Read More</a>
+                        <a href="/edit/<%=val%>">edit name</a>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <h2>No record</h2>
+            <% } %>
+
+        </div>
+    </div>
+</body>
+</html>
